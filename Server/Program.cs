@@ -46,6 +46,7 @@ app.MapPost("/register",(Credentials input)=>{
     db.Run("INSERT INTO dbo.Carts(userId) VALUES(@p0)",newId);
     db.Commit();
     return new{ok=true};
+
 });
 app.MapPost("/login",(Credentials input)=>{
     var name=(input.Login??"").Trim().ToLowerInvariant();
